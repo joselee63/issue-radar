@@ -1,0 +1,221 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보수 이슈 레이더</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#111;--sub:#6b7280;--line:#e5e7eb;--up:#E5383B;--dn:#1D63D8;--pill-on:#111;--pill-on-tx:#fff;--soft:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--sub:#9ca3af;--line:#2c2c2e;--up:#ff5a5f;--dn:#4b8dff;--pill-on:#f5f5f7;--pill-on-tx:#000;--soft:#2c2c2e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:20px;letter-spacing:-.4px}.when{color:var(--sub);font-size:12px}
+nav{display:flex;gap:6px;margin-top:8px;overflow-x:auto}nav a{padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.filters{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.f{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.f.on{background:var(--pill-on);color:var(--pill-on-tx);border-color:var(--pill-on)}.f i,.cat i{width:7px;height:7px;border-radius:50%;display:inline-block}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:14px 16px 40px;max-width:1400px;margin:0 auto}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;min-width:0}.wide{grid-column:1/-1}
+h2{margin:0 0 10px;font-size:17px;font-weight:700;letter-spacing:-.3px}h2 small{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+h3{font-size:14px;margin:14px 0 6px}
+.issue{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.issue:first-of-type{border-top:0}
+.rk{font-size:20px;font-weight:800;width:26px;text-align:center;flex:none}.body{min-width:0;flex:1}
+.ttl{font-weight:700;font-size:15px;letter-spacing:-.2px}.lede{color:var(--sub);font-size:12.5px;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:3px}
+.tag,.cat{background:var(--soft);border-radius:999px;padding:2px 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill-on{background:var(--pill-on);color:var(--pill-on-tx);border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+em{font-style:normal}.up{color:var(--up);font-weight:700}
+.lean{display:inline-flex;border-radius:999px;overflow:hidden;font-size:12px}.lean b{padding:2px 8px;font-weight:600}
+.lean .c,small.c{color:var(--up)}.lean .p,small.p{color:var(--dn)}.lean .c{background:rgba(229,56,59,.12)}.lean .p{background:rgba(29,99,216,.12)}
+ul{margin:0;padding:0;list-style:none}.cons{margin-top:6px;padding-left:10px;border-left:2px solid rgba(229,56,59,.4)}.cons li{font-size:13px;margin:2px 0}
+small{color:var(--sub);font-size:12px}.more{display:inline-block;margin-top:6px;font-size:12px;color:var(--sub)}
+.list li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}.list li>div{min-width:0;flex:1}
+.list .n,.list .t{color:var(--sub);font-variant-numeric:tabular-nums;flex:none;width:22px;font-size:12.5px;padding-top:1px}.list .t{width:40px}
+.cmt{text-align:right;flex:none!important;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.cmt em{font-size:12px}
+.flag{background:var(--pill-on);color:var(--pill-on-tx);font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px}.flag.red{background:var(--up);color:#fff}
+.feed{max-height:760px;overflow-y:auto}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--sub);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}td.n{color:var(--sub);width:24px}td.w{width:170px}td.w b{font-size:15px}td.w div{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:70px}td.sm{font-size:12.5px}
+.also{display:block}.rep{font-size:13px;margin-bottom:3px}
+.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:20px}.trends li{display:block}.trends li.dim{opacity:.55}
+.trends .pill-on{margin-left:6px}.cloud{display:flex;flex-wrap:wrap;gap:5px}
+.warn{background:rgba(217,119,6,.12);color:#b45309;border-radius:10px;padding:6px 10px;font-size:12.5px;margin-bottom:8px}
+.guide ol{padding-left:20px;margin:8px 0}.guide li{margin:4px 0}code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:12px}.sm{font-size:12px;color:var(--sub)}
+.foot p{color:var(--sub);font-size:13px}.foot summary{cursor:pointer;font-weight:600}.log{font-size:12px;color:var(--sub)}
+.hide{display:none!important}
+.btn{border:0;background:var(--pill-on);color:var(--pill-on-tx);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}.publink{text-decoration:underline}#stale{margin:8px 0 0}
+.mgr{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:12px}.addrow{display:flex;gap:6px}
+.addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit}
+#acctMsg{margin:6px 2px;min-height:1em}.acct{display:flex;flex-wrap:wrap;gap:6px}
+.acct .a{background:var(--card);border-radius:999px;padding:3px 4px 3px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.acct .a small{font-size:11.5px}.acct .a .bad{color:#b45309}.acct .x{border:0;background:var(--soft);color:var(--sub);border-radius:50%;width:20px;height:20px;cursor:pointer;line-height:1}
+.mgr p{margin:8px 2px 0}
+@media (max-width:900px){main{grid-template-columns:1fr}td.w{width:auto}th:nth-child(5),td:nth-child(5){display:none}}
+@media (max-width:560px){th:nth-child(6),td:nth-child(6){display:none}header{position:static}main{padding:12px 16px 40px}}
+</style></head><body data-built="2027-01-02T23:55" data-public="1">
+<header><div class="hd"><h1>보수 이슈 레이더</h1><span class="when">2027-01-02 23:55 갱신<span id="ago"></span> · 15분마다 · 기사 1,264건 (최근 6시간 26)</span>
+</div>
+<div id="stale" class="warn hide"></div>
+<nav><a href="#issues">큰 이슈</a><a href="#kw">급상승 키워드</a><a href="#hot">댓글 폭발</a><a href="#brk">속보·단독</a><a href="#ig">인스타</a><a href="#tr">검색 트렌드</a></nav>
+<div class="filters"><button class="f on" data-f="">전체</button><button class="f" data-f="친북·대북"><i style="background:#E5383B"></i>친북·대북</button><button class="f" data-f="반미·외교안보"><i style="background:#1D63D8"></i>반미·외교안보</button><button class="f" data-f="대통령·고위층 의혹"><i style="background:#d97706"></i>대통령·고위층 의혹</button><button class="f" data-f="입법 독주·사법"><i style="background:#7C3AED"></i>입법 독주·사법</button><button class="f" data-f="포퓰리즘·민생 정책"><i style="background:#16a34a"></i>포퓰리즘·민생 정책</button><button class="f" data-f="정부·여권 인물"><i style="background:#6b7280"></i>정부·여권 인물</button></div></header>
+<main>
+<section id="issues" class="card"><h2>지금 큰 이슈 <small>네이버 정치 헤드라인 묶음 · 보수 관심도로 다시 줄 세움</small></h2><div class="issue" data-c="반미·외교안보|정부·여권 인물"><div class="rk">1</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/029/0003067300" target="_blank">국내 시민단체, 美 이란 재공습 규탄…“명백한 침략 행위·청해부대 확대 중단해야”</a>
+<div class="lede">도널드 트럼프 미국 행정부가 새해 첫날 이란에 대한 대규모 군사 공격을 전격 재개하자, 국내 시민단체가 이를 “국제법을 유린한 명백한 침략 행위”라며 강하게 규탄하고 우리 정부의 청해부대 확대 배치 중단을 촉구했다.</div>
+<div class="meta"><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="tag">관련기사 55</span>
+<span class="tag">3시간 내 4건</span><span class="tag">댓글 28 <em class="up">시간당 +2</em></span><span class="lean"><b class="c">보수 8</b><b class="p">진보 5</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/029/0003067300" target="_blank">국내 시민단체, 美 이란 재공습 규탄…“명백한 침략 행위·청해부대 확대 중단해야”</a> <small>디지털타임스</small></li><li><a href="https://n.news.naver.com/mnews/article/021/0002844048" target="_blank">[기고]청해부대 작전구역 확대, 국민 생명선과 장병 안전 어떻게 지킬 것인가…김태준의 美·이란戰 중계&lt;116&gt;</a> <small>문화일보</small></li><li><a href="https://n.news.naver.com/mnews/article/020/0003774119" target="_blank">청해부대 파병 철회 요구에…與 “우리 상선 보호하는 역할”</a> <small>동아일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202701021050_00000008/section/100?oid=029&amp;aid=0003067300" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="반미·외교안보|정부·여권 인물"><div class="rk">2</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/081/0003714267" target="_blank">靑, 美 이란 공습에 “긴급 NSC 회의 개최…국민과 기업 보호”</a>
+<div class="lede">청와대는 미국의 이란 공습과 관련해 2일 오후 ‘긴급 NSC 실무조정회의’를 개최했다. 국가안보실은 회의에서 중동 지역에 체류하는 한국 국민과 현지에 진출한 기업 및 선박의 안전을 최우선으로 점검했다고 전했다. 이어</div>
+<div class="meta"><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="tag">관련기사 36</span>
+<span class="tag">3시간 내 3건</span><span class="tag">댓글 24</span><span class="lean"><b class="c">보수 6</b><b class="p">진보 4</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/029/0003067319" target="_blank">靑 긴급 NSC 실무회의…“중동 정세 면밀 주시·국민과 기업 보호”</a> <small>디지털타임스</small></li><li><a href="https://n.news.naver.com/mnews/article/025/0003576841" target="_blank">이란 공습에 靑 긴급회의…“국민·기업·선박 안전 최우선”</a> <small>중앙일보</small></li><li><a href="https://n.news.naver.com/mnews/article/020/0003774124" target="_blank">靑, 미국 이란 재공습 관련 ‘긴급 NSC 회의’ 개최</a> <small>동아일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202701021810_00000001/section/100?oid=081&amp;aid=0003714267" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="정부·여권 인물"><div class="rk">3</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/021/0002843993" target="_blank">[속보] 양산 찾은 김민석에 문재인, “대학생 선동됐다 규정하면 안돼”</a>
+<div class="lede">탄핵 역풍과 당내 갈등으로 정치적 위기에 놓인 김민석 더불어민주당 대표가 새해 첫날 김대중·노무현 전 대통령의 묘역을 참배하고 문재인 전 대통령을 예방했다. 문 전 대통령은 대학가의 조희대 대법원장 탄핵 반대 움직임</div>
+<div class="meta"><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="tag">관련기사 57</span>
+<span class="tag">댓글 446 <em class="up">시간당 +6</em></span><span class="lean"><b class="c">보수 12</b><b class="p">진보 5</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/021/0002843993" target="_blank">[속보] 양산 찾은 김민석에 문재인, “대학생 선동됐다 규정하면 안돼”</a> <small>문화일보</small></li><li><a href="https://n.news.naver.com/mnews/article/025/0003576744" target="_blank">김대중·노무현·문재인 하루에 찾은 김민석 “당내 화합” 다짐</a> <small>중앙일보</small></li><li><a href="https://n.news.naver.com/mnews/article/023/0004018778" target="_blank">文, 김민석에 “청년·학생들과 대화했으면…당내 단결이 우선”</a> <small>조선일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202701011630_00000008/section/100?oid=021&amp;aid=0002843993" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="입법 독주·사법"><div class="rk">4</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/016/0002744401" target="_blank">조희대 탄핵소추단, 가처분 신청 움직임에 “파면 가능성 더 커질 것”</a>
+<div class="lede">더불어민주당이 주도하는 국회 조희대 대법원장 탄핵소추위원단은 2일 조 대법원장의 직무 복귀를 위한 가처분 신청 가능성을 두고 “파면 사유만 더 늘어날 것”이라고 거듭 비판했다. 탄핵소추단은 이날 오후 입장문에서 조</div>
+<div class="meta"><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="tag">관련기사 42</span>
+<span class="tag">3시간 내 1건</span><span class="tag">댓글 4 <em class="up">시간당 +1</em></span><span class="lean"><b class="c">보수 13</b><b class="p">진보 3</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/020/0003774074" target="_blank">曺측 ‘직무정지 가처분’ 신청 준비… 헌재서 받아들일지 관심</a> <small>동아일보</small></li><li><a href="https://n.news.naver.com/mnews/article/020/0003774109" target="_blank">탄핵소추단, 曺 ‘직무복귀 가처분’ 움직임에 “파면 가능성만 커질 것”</a> <small>동아일보</small></li><li><a href="https://n.news.naver.com/mnews/article/011/0004698839" target="_blank">탄핵소추단, 조희대 측 가처분 검토에 “노골적 시간 끌기”</a> <small>서울경제</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612311610_00000077/section/100?oid=016&amp;aid=0002744401" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="친북·대북"><div class="rk">5</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/018/0006433798" target="_blank">김정은, 새해 첫날 금수산태양궁전 참배</a>
+<div class="lede">김정은 북한 국무위원장이 새해 첫날인 1일 딸 주애와 함께 선대 지도자들의 시신이 안치된 금수산태양궁전을 찾았다. 김정은 국무위원장이 2026년 12월 29일 평양의사당에서 열린 북한 최고인민회의 제15기 제2차 회</div>
+<div class="meta"><span class="cat"><i style="background:#E5383B"></i>친북·대북</span><span class="tag">관련기사 24</span>
+<span class="tag">3시간 내 1건</span><span class="tag">댓글 17</span><span class="lean"><b class="c">보수 8</b><b class="p">진보 2</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/025/0003576807" target="_blank">김정은과 볼 맞댄 딸 주애…커플 가죽코트 입고 존재감 뽐냈다</a> <small>중앙일보</small></li><li><a href="https://n.news.naver.com/mnews/article/023/0004018884" target="_blank">금수산태양궁전 찾은 김주애... 혼자 흰옷 입고 ‘센터’ 존재감</a> <small>조선일보</small></li><li><a href="https://n.news.naver.com/mnews/article/021/0002843976" target="_blank">김주애 맨앞줄 혼자 흰옷…김정은 새해첫날 참배</a> <small>문화일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202701020750_00000008/section/100?oid=018&amp;aid=0006433798" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="정부·여권 인물|보수 진영 동향"><div class="rk">6</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/011/0004698709" target="_blank">오세훈, 차기 대통령 국민의힘 지지층 43%…장동혁·한동훈 크게 앞서</a>
+<div class="lede">오세훈 서울시장이 국민의힘 지지층에서 43%의 지지를 얻어 17%인 장동혁 국민의힘 대표와 13%인 한동훈 무소속 의원을 앞섰다. 케이스탯리서치가 1일 발표한 여론조사 결과다. 보수층에서도 오 시장은 34%로, 17</div>
+<div class="meta"><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span><span class="tag">관련기사 13</span>
+<span class="tag">댓글 89 <em class="up">시간당 +1</em></span><span class="lean"><b class="c">보수 6</b><b class="p">진보 1</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/011/0004698709" target="_blank">오세훈, 차기 대통령 국민의힘 지지층 43%…장동혁·한동훈 크게 앞서</a> <small>서울경제</small></li><li><a href="https://n.news.naver.com/mnews/article/448/0000661094" target="_blank">차기 대선주자 적합도 오세훈 23%, 한동훈 10%, 장동혁 7%… 국민의힘 지지층선 吳 43%</a> <small>TV조선</small></li><li><a href="https://n.news.naver.com/mnews/article/119/0003173204" target="_blank">차기 대권, 오세훈 23% 한동훈 10%…범여권은 강훈식 6% [케이스탯리서치]</a> <small>데일리안</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612300840_00000124/section/100?oid=011&amp;aid=0004698709" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="친북·대북"><div class="rk">7</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/023/0004018763" target="_blank">北, 새해 첫날 ‘탄도미사일 요격 성공’ 주장…방공 능력 과시</a>
+<div class="lede">북한이 새해 첫날 신형 ‘반항공(대공) 미사일 체계’가 탄도미사일을 성공적으로 요격했다고 주장했다. 상대적으로 취약한 것으로 알려진 방공 능력도 강화하고 있다는 것이다. 조선중앙통신은 김정은 국무위원장이 지난달 30</div>
+<div class="meta"><span class="cat"><i style="background:#E5383B"></i>친북·대북</span><span class="tag">관련기사 26</span>
+<span class="tag">3시간 내 1건</span><span class="tag">댓글 2</span><span class="lean"><b class="c">보수 8</b><b class="p">진보 2</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/023/0004018763" target="_blank">北, 새해 첫날 ‘탄도미사일 요격 성공’ 주장…방공 능력 과시</a> <small>조선일보</small></li><li><a href="https://n.news.naver.com/mnews/article/025/0003576714" target="_blank">“조선사람 두뇌로”…김정은, 러 지원설 반박하며 탄도미사일 요격 공개</a> <small>중앙일보</small></li><li><a href="https://n.news.naver.com/mnews/article/009/0005785731" target="_blank">방공미사일 생산공장 찾은 김정은 “탄도미사일 요격시험 성공” 주장</a> <small>매일경제</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202701010930_00000013/section/100?oid=023&amp;aid=0004018763" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="반미·외교안보"><div class="rk">8</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/366/0001215298" target="_blank">외교부, 재외국민보호 대책회의 개최…“충돌 격화·장기화 가능성 대비”</a>
+<div class="lede">외교부는 미국과 이스라엘의 이란 공습이 재개된 것과 관련해 2일 오후 임웅순 장관 주재로 재외국민보호 대책회의를 열었다고 밝혔다. 외교부는 재외국민 안전 확보에 만전을 기할 것을 당부했다. 회의에는 이란·이스라엘을</div>
+<div class="meta"><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="tag">관련기사 51</span>
+<span class="tag">댓글 0</span><span class="lean"><b class="c">보수 8</b><b class="p">진보 4</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/366/0001215298" target="_blank">외교부, 재외국민보호 대책회의 개최…“충돌 격화·장기화 가능성 대비”</a> <small>조선비즈</small></li><li><a href="https://n.news.naver.com/mnews/article/025/0003576836" target="_blank">임웅순 “중동 충돌 장기화 우려…유가 상승·공급망 불안 가능성”</a> <small>중앙일보</small></li><li><a href="https://n.news.naver.com/mnews/article/023/0004018916" target="_blank">정부 “중동에 국민 1만8000여명 체류… 현재까지 인명 피해 없어”</a> <small>조선일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202701021120_00000004/section/100?oid=366&amp;aid=0001215298" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c=""><div class="rk">9</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/028/0002839550" target="_blank">성균관대 학생회장 출신 박용진 “학생들, 우리가 못한 걸 하고 있구나”</a>
+<div class="lede">박용진 대통령 직속 규제합리화위원회 부위원장은 조희대 대법원장 탄핵안 규탄 관련 대학가 움직임에 대해 “우리보다 낫구나. 우리가 못했던 걸 하고 있구나”라고 말했다. 박 부위원장은 지난 31일 한국방송(KBS) 라디</div>
+<div class="meta"><span class="tag">관련기사 6</span>
+<span class="tag">댓글 1,021</span><span class="lean"><b class="c">보수 3</b><b class="p">진보 2</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/015/0005372352" target="_blank">&quot;우리 386보다 낫다&quot;…성균관대 총학 출신 박용진, 학생총회 극찬</a> <small>한국경제</small></li><li><a href="https://n.news.naver.com/mnews/article/021/0002843936" target="_blank">‘94년 성대 학생회장’ 박용진 “학생들이 우리보다 낫구나”</a> <small>문화일보</small></li><li><a href="https://n.news.naver.com/mnews/article/021/0002844019" target="_blank">성대 총학회장 출신 박용진 “대학생들 우리가 못했던 걸 하고 있구나”</a> <small>문화일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612311310_00000141/section/100?oid=028&amp;aid=0002839550" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div></section>
+<section id="brk" class="card"><h2>속보·단독 <small>최근 3시간 · 관심 분류만</small></h2><ul class="list feed"><li data-c="반미·외교안보|정부·여권 인물"><span class="t">23:38</span><div><span class="flag red">속보</span><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9WVWhGU3BXNlE4eC13aVhBcWJaOHZYeFVuY1d0Y2VRdU03MEtUM3gzX3F6c3c5ZHFLSW81TU94MDJESV9UdmlrUEJETjRidXJ1QkFQTzJiT08tVTZMeEhvc3hMWDRJczgya0hsRjBKMkgtNkZNc2ZDdHZURdIBgAFBVV95cUxNb0pvUjJYdjJ5Nl9PTXpVN1VxSGhjd20tWXZUdVRva2pRNnRIV01rQldJaTdVR2g1QWNCUnlnWWttemliVHdVU3lFWi1RREFxWHFvZzYtUTNOdk4wNTlRYlZPOWFzdmY3Wm5PY0tZSXlDN3JYUzRXTUVQYzZDN0xYMQ?oc=5" target="_blank">[속보] 트럼프 &quot;이란, 해군도 공군도 돈도 없어 … 남은 건 민주당뿐&quot;</a>
+<div class="meta"><small class="c">뉴데일리</small><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div></li><li data-c="친북·대북|반미·외교안보"><span class="t">21:35</span><div><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFBqOTFiNUZhQ3JiNzd1b0xZYXEta2hPc1d0Yk1aeDlzUnk1VEYwekJZOVBSbFozOEVPUTVhQzFlaHRuTU1WaDYya2JKeHgycUV6?oc=5" target="_blank">김규하 합참의장, 새해 최전방 대비태세 점검…“적 도발시 단호 대응, 현장서 작전 종결”</a>
+<div class="meta"><small class="c">문화일보</small><span class="cat"><i style="background:#E5383B"></i>친북·대북</span><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span></div></div></li><li data-c="입법 독주·사법"><span class="t">21:29</span><div><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Gb2M4d1gzclh1NzNheng2aFExeXRqVXJKN3JtNndUUWg2bkItQTNoZnJYWlphQUxoZEhRd0RIdkFYbkI4VVE3VnFUTjFjSGtl?oc=5" target="_blank">조희대 탄핵소추단 “曺측 ‘격려금 무관’ 주장은 궤변”</a>
+<div class="meta"><small class="c">문화일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div></li></ul></section>
+<section id="kw" class="card wide"><h2>급상승 키워드 <small>최근 6시간 기사 수 · 평소(그 전 48시간) 대비 배수</small></h2>
+<table><thead><tr><th></th><th>키워드</th><th>6시간</th><th>평소 대비</th><th>보수/진보 매체</th><th>대표 기사</th></tr></thead><tbody><tr data-c="반미·외교안보"><td class="n">1</td>
+<td class="w"><b>NSC</b><small class="also">실무조정회의</small><div><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span></div></td>
+<td class="num">6</td><td class="num"><em class="up">×48.0</em></td><td class="num sm">3 / 2</td><td><div class="rep"><a href="https://www.chosun.com/politics/diplomacy-defense/2027/01/02/HHOBSJ27R5DV7AQJTGIW62MKNQ/" target="_blank">정부, 美 이란 공습에 긴급 NSC 실무조정회의… “국민·기업·선박 안전 점검”</a> <small>조선일보 18:43</small></div><div class="rep"><a href="https://www.donga.com/news/Politics/article/all/20270102/135305408/1" target="_blank">靑, 중동 정세 ‘긴급 NSC 회의’ 개최</a> <small>동아일보 18:04</small></div></td></tr><tr data-c="반미·외교안보"><td class="n">2</td>
+<td class="w"><b>이란</b><div><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span></div></td>
+<td class="num">7</td><td class="num"><em class="up">×2.2</em></td><td class="num sm">10 / 7</td><td><div class="rep"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9WVWhGU3BXNlE4eC13aVhBcWJaOHZYeFVuY1d0Y2VRdU03MEtUM3gzX3F6c3c5ZHFLSW81TU94MDJESV9UdmlrUEJETjRidXJ1QkFQTzJiT08tVTZMeEhvc3hMWDRJczgya0hsRjBKMkgtNkZNc2ZDdHZURdIBgAFBVV95cUxNb0pvUjJYdjJ5Nl9PTXpVN1VxSGhjd20tWXZUdVRva2pRNnRIV01rQldJaTdVR2g1QWNCUnlnWWttemliVHdVU3lFWi1RREFxWHFvZzYtUTNOdk4wNTlRYlZPOWFzdmY3Wm5PY0tZSXlDN3JYUzRXTUVQYzZDN0xYMQ?oc=5" target="_blank">[속보] 트럼프 &quot;이란, 해군도 공군도 돈도 없어 … 남은 건 민주당뿐&quot;</a> <small>뉴데일리 23:38</small></div><div class="rep"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE15V2J2LWdRUnMtUkpFT3NOOW5iUlN1d3dfN2ZPNlJlcG5xbzhBXzlQSjFYRG5mUk5xRHVKcFNTRml5OXlWWHdYMU50czhSVXhuZkVobG9B?oc=5" target="_blank">“이란 외무장관, 美 공격에도 최고지도자 모즈타바 생존”</a> <small>중앙일보 20:53</small></div></td></tr><tr data-c="반미·외교안보"><td class="n">3</td>
+<td class="w"><b>안보실</b><div><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span></div></td>
+<td class="num">3</td><td class="num"><em class="up">×24.0</em></td><td class="num sm">0 / 1</td><td><div class="rep"><a href="https://www.khan.co.kr/article/202701021855001/?utm_source=khan_rss&amp;utm_medium=rss&amp;utm_campaign=politic_news" target="_blank">안보실, 중동 상황 관련 긴급 NSC 실무조정회의 개최…기업·선박 안전 점검</a> <small>경향신문 18:55</small></div><div class="rep"><a href="https://www.yna.co.kr/view/AKR20270102064500001" target="_blank">[속보] 안보실 &quot;국민·기업 보호하고 국익 극대화 위한 필요 조치 지속&quot;</a> <small>연합뉴스 18:05</small></div></td></tr><tr data-c="반미·외교안보"><td class="n">4</td>
+<td class="w"><b>선박</b><div><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span></div></td>
+<td class="num">3</td><td class="num"><em class="up">×24.0</em></td><td class="num sm">1 / 2</td><td><div class="rep"><a href="https://www.chosun.com/politics/diplomacy-defense/2027/01/02/HHOBSJ27R5DV7AQJTGIW62MKNQ/" target="_blank">정부, 美 이란 공습에 긴급 NSC 실무조정회의… “국민·기업·선박 안전 점검”</a> <small>조선일보 18:43</small></div><div class="rep"><a href="https://www.khan.co.kr/article/202701021855001/?utm_source=khan_rss&amp;utm_medium=rss&amp;utm_campaign=politic_news" target="_blank">안보실, 중동 상황 관련 긴급 NSC 실무조정회의 개최…기업·선박 안전 점검</a> <small>경향신문 18:55</small></div></td></tr><tr data-c="입법 독주·사법"><td class="n">5</td>
+<td class="w"><b>가상</b><small class="also">탄핵안</small><div><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="pill-on">보수 매체 집중</span></div></td>
+<td class="num">3</td><td class="num"><em class="up">×6.0</em></td><td class="num sm">5 / 0</td><td><div class="rep"><a href="https://www.chosun.com/politics/assembly/2027/01/02/FRWKXAZS7BFPZGD6ODM5ZYYKMI/" target="_blank">탄핵안 32건 낸 與, 李대통령 ‘가상 탄핵안’에 “탄핵 희화화 말라… 엄중 경고”</a> <small>조선일보 18:32</small></div><div class="rep"><a href="https://www.donga.com/news/Politics/article/all/20270102/135305403/1" target="_blank">與 “가상 탄핵안, 탄핵 희화화…법적 책임 경고”</a> <small>동아일보 18:00</small></div></td></tr><tr data-c="정부·여권 인물"><td class="n">6</td>
+<td class="w"><b>정세</b><div><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></td>
+<td class="num">3</td><td class="num"><em class="up">×24.0</em></td><td class="num sm">1 / 1</td><td><div class="rep"><a href="https://www.donga.com/news/Politics/article/all/20270102/135305408/1" target="_blank">靑, 중동 정세 ‘긴급 NSC 회의’ 개최</a> <small>동아일보 18:04</small></div><div class="rep"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQdUtRRHZQbnJLOUh6a0FrZWsyc3hZNHdKQzR6eUUxc01rUHZZdjBhUDlSTl9Zd2NEUWUzemVEVEJnLXZJNDlEbWVhNnZpVFZLWGJ1NXN2ZDNRemg0M2JYaHk3VUktVGM5NHZnM196YWJRcHRkd3ltaXAzYXFMSjB4eHdnMGJPVlFZQU5ENU1LLVNTblFFc3doLUxDTELSAXRBVV95cUxNNzg5aUVucnlXOU1lOWQ1YUFkMHJ1WHlpNzlxdjlpNVVfMzY0LW5aSEZieHVIRXl1ZEpkNWxCQ0E0b1ZqdnRJWjlZcE1yZlFuNnJkUDJOUlFsVDB5Vkx6YVJadDNxMjN3SEVfbV9yUHgtODNNZg?oc=5" target="_blank">청와대 &quot;정세 면밀 주시…국민·기업 보호 조치 지속&quot;</a> <small>오마이뉴스 18:59</small></div></td></tr><tr data-c="반미·외교안보"><td class="n">7</td>
+<td class="w"><b>공습</b><small class="also">트럼프</small><div><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span></div></td>
+<td class="num">4</td><td class="num"><em class="up">×3.2</em></td><td class="num sm">5 / 2</td><td><div class="rep"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0M1NBZ2VGeExTemVHSHMyM1dSOG5yWXNyX0xUYlNmWDlFRGhRbUE4OFN0a0FKamU5czZ6NkNYUnk1c1B6UVlDd0VHbXdxQldyYWpQQXJn?oc=5" target="_blank">“트럼프, 참모 만류에도 이란 공습 강행…두달 전부터 작전 짰다”</a> <small>중앙일보 20:19</small></div><div class="rep"><a href="https://www.chosun.com/politics/diplomacy-defense/2027/01/02/HHOBSJ27R5DV7AQJTGIW62MKNQ/" target="_blank">정부, 美 이란 공습에 긴급 NSC 실무조정회의… “국민·기업·선박 안전 점검”</a> <small>조선일보 18:43</small></div></td></tr><tr data-c="정부·여권 인물"><td class="n">8</td>
+<td class="w"><b>민주당</b><div><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></td>
+<td class="num">3</td><td class="num"><em class="">×1.1</em></td><td class="num sm">5 / 2</td><td><div class="rep"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFA4TGNrdU5RRGVTdDBaeDlBVXpSeS1ITjd3enJWMGN5SW5DN2ZyY1pkM1h4TTBwdkM0S0xaWlp3anpfZGJ1Rk9pV0dqZnpqX3dlb19rV0pTQUlXWDd0N0NtcXFTVEtJRkdmdm1GV00wQ1ViSXZONWJIcjBvONIBgAFBVV95cUxQUFFDa2VQdTgtbnN5dWt2bDhPVUNNMlNzVW53S0hob2dTa3JsWHZxZ2ZoUGl6aGgxTTZnMTNVd0dFZmlLZ2psUFBrTzNaUVV3dUFldXVsTm8yaUVxSjd1eDFYRkdJTi1UODVCblQ2QWs3Y1Z6STBOVGtwaGJPNFU1Tw?oc=5" target="_blank">의인 없는 민주당, 망한다! … 수십만 청년 일어선 대한민국, 흥한다!</a> <small>뉴데일리 21:15</small></div><div class="rep"><a href="https://www.pennmike.com/news/articleView.html?idxno=135790" target="_blank">학생들 분노케 한 민주당 이세미, &quot;돈이겠죠&quot; 발언 일파만파 [선우윤호의 MZ레지스탕스ㅣ출연: 김소혁 장동란 목격자k 주성은]</a> <small>펜앤드마이크 21:00</small></div></td></tr></tbody></table></section>
+<section id="hot" class="card"><h2>댓글 폭발 정치 기사 <small>네이버 언론사별 댓글 많은 뉴스 중 정치 기사</small></h2><ul class="list"><li data-c="보수 진영 동향"><span class="n">1</span><div><a href="https://n.news.naver.com/article/214/0001545908?ntype=RANKING" target="_blank">서울구치소 윤석열 독방 향해 &#x27;집단 세배&#x27;‥도심 흔든 &quot;윤어게인&quot;</a>
+<div class="meta"><small>MBC</small><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span></div></div><div class="cmt"><b>937</b><em class="up">+295/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">2</span><div><a href="https://n.news.naver.com/article/023/0004018893?ntype=RANKING" target="_blank">박지원 “내란 세력에 밀리면 5·18 뚫려… 조희대 탄핵 인용 매진해야”</a>
+<div class="meta"><small>조선일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>2,981</b><em class="up">+256/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">3</span><div><a href="https://n.news.naver.com/article/023/0004018938?ntype=RANKING" target="_blank">탄핵안 32건 낸 민주당, 李 가상 탄핵안엔 “경고”</a>
+<div class="meta"><small>조선일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>885</b><em class="up">+115/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">4</span><div><a href="https://n.news.naver.com/article/057/0001985225?ntype=RANKING" target="_blank">&quot;조희대를 파면하라&quot;…촛불행동은 탄핵 촉구 집회</a>
+<div class="meta"><small>MBN</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>371</b><em class="up">+97/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">5</span><div><a href="https://n.news.naver.com/article/020/0003774123?ntype=RANKING" target="_blank">‘李 가상 탄핵안’에 與 발칵…“최후 수단인데 대통령을 희화화”</a>
+<div class="meta"><small>동아일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>716</b><em class="up">+94/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">6</span><div><a href="https://n.news.naver.com/article/021/0002844017?ntype=RANKING" target="_blank">이재명 대통령 떡국 영상 ‘20대 ‘85.4%’ 부정평가’ 자막 삭제 후 재게시 빈축</a>
+<div class="meta"><small>문화일보</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>1,443</b><em class="up">+91/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">7</span><div><a href="https://n.news.naver.com/article/449/0000372663?ntype=RANKING" target="_blank">제주 폐유 현장 찾은 한준호 장관 “모든 지원 아끼지 않을 것”</a>
+<div class="meta"><small>채널A</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>415</b><em class="up">+80/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">8</span><div><a href="https://n.news.naver.com/article/020/0003774121?ntype=RANKING" target="_blank">제주서 폐유 닦은 한준호 장관 “바다가 삶의 터전, 총력 지원”</a>
+<div class="meta"><small>동아일보</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>946</b><em class="up">+76/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">9</span><div><a href="https://n.news.naver.com/article/119/0003173313?ntype=RANKING" target="_blank">조희대 탄핵한 與, 李 &#x27;가상 탄핵안&#x27;에 발끈…&quot;탄핵, 희화화 대상 아냐&quot;</a>
+<div class="meta"><small>데일리안</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>1,234</b><em class="up">+73/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">10</span><div><a href="https://n.news.naver.com/article/016/0002744386?ntype=RANKING" target="_blank">‘이재명 가상 탄핵소추안’에 민주당 “강력히 경고”</a>
+<div class="meta"><small>헤럴드경제</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>245</b><em class="up">+58/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">11</span><div><a href="https://n.news.naver.com/article/448/0000661160?ntype=RANKING" target="_blank">박지원 &quot;내란 세력에 밀리면 5·18도 뚫려&quot;…&#x27;조희대 탄핵&#x27; 총력 주문</a>
+<div class="meta"><small>TV조선</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>997</b><em class="up">+50/시간</em></div></li><li data-c="보수 진영 동향"><span class="n">12</span><div><a href="https://n.news.naver.com/article/088/0001049065?ntype=RANKING" target="_blank">김어준 &quot;이야~ 무서운데&quot; 대학생들 조롱…국힘 &quot;무자격자의 비루한 지적질&quot;</a>
+<div class="meta"><small>매일신문</small><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span></div></div><div class="cmt"><b>1,244</b><em class="up">+43/시간</em></div></li><li data-c="입법 독주·사법|보수 진영 동향"><span class="n">13</span><div><a href="https://n.news.naver.com/article/629/0000567314?ntype=RANKING" target="_blank">장동혁, 충북서 대법원장 탄핵 규탄…&quot;李 정권 빨리 끝내야&quot;</a>
+<div class="meta"><small>더팩트</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span></div></div><div class="cmt"><b>218</b><em class="up">+29/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">14</span><div><a href="https://n.news.naver.com/article/421/0009377444?ntype=RANKING" target="_blank">정청래엔 &#x27;응원&#x27; 김민석엔 &#x27;화합&#x27;…1년 새 달라진 문재인 덕담</a>
+<div class="meta"><small>뉴스1</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>210</b><em class="up">+18/시간</em></div></li><li data-c="대통령·고위층 의혹|보수 진영 동향"><span class="n">15</span><div><a href="https://n.news.naver.com/article/087/0001241973?ntype=RANKING" target="_blank">류근 시인 “윤석열이 임명한 조희대가 내란 재판 최종 판단…이해충돌 아닌가”</a>
+<div class="meta"><small>강원일보</small><span class="cat"><i style="background:#d97706"></i>대통령·고위층 의혹</span><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span></div></div><div class="cmt"><b>311</b><em class="up">+16/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">16</span><div><a href="https://n.news.naver.com/article/005/0001894834?ntype=RANKING" target="_blank">文 전 대통령, 與에 쓴소리…“대학생 선동됐다고 규정말라”</a>
+<div class="meta"><small>국민일보</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>239</b><em class="up">+16/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">17</span><div><a href="https://n.news.naver.com/article/656/0000197229?ntype=RANKING" target="_blank">민주당, 이재명 가상 탄핵소추안에 &quot;탄핵 희화화&quot;…야권 인사에 경고</a>
+<div class="meta"><small>대전일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>165</b><em class="up">+15/시간</em></div></li><li data-c="정부·여권 인물|보수 진영 동향"><span class="n">18</span><div><a href="https://n.news.naver.com/article/661/0000089027?ntype=RANKING" target="_blank">194㎞ 걷고 한동훈 재징계 예고… 진종오 “이재명 대통령에게 이보다 고마운 대표  있겠나”</a>
+<div class="meta"><small>JIBS</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span></div></div><div class="cmt"><b>289</b><em class="up">+14/시간</em></div></li><li data-c="반미·외교안보|입법 독주·사법"><span class="n">19</span><div><a href="https://n.news.naver.com/article/028/0002839636?ntype=RANKING" target="_blank">“미친개 목줄 채워야”…트럼프 이란 재공습에 미 민주당 탄핵안 예고</a>
+<div class="meta"><small>한겨레</small><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>186</b><em class="up">+14/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">20</span><div><a href="https://n.news.naver.com/article/016/0002744391?ntype=RANKING" target="_blank">“조희대 탄핵소추 규탄” 들끓는 대학가, 팬덤·신상털이까지…역대 법관 파면 ‘0건’인데, 탄핵안 인용? 기각? [장연주의 아하!]</a>
+<div class="meta"><small>헤럴드경제</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>146</b><em class="up">+14/시간</em></div></li></ul></section>
+<section id="ig" class="card"><h2>인스타 참고 계정</h2><p class="sm">인스타 참고 계정 연결을 준비하고 있습니다.</p></section>
+<section id="tr" class="card wide"><h2>구글 검색 급상승 <small>한국 · 정치 관련만 진하게</small></h2><ul class="list trends"><li class="dim"><b>대한민국 축구 국가대표팀</b> <small>100+</small>
+<div class="rep"><a href="https://www.xportsnews.com/article/2234443" target="_blank">손흥민·오현규 지도한 &#x27;친한파&#x27; 감독 왔다! 경쟁 밀려→&#x27;180도 대반전&#x27; 나오나…&quot;권혁규 잠재력 높게 평가&quot; 새해 최고의 소식</a> <small>엑스포츠뉴스</small></div></li><li class="dim"><b>옥탑방의 문제아들</b> <small>200+</small>
+<div class="rep"><a href="https://www.yna.co.kr/view/AKR20270102036900005" target="_blank">노현정, 약 20년 만 방송 복귀…KBS &#x27;옥탑방의 문제아들&#x27; 출연</a> <small>연합뉴스</small></div></li><li class="dim"><b>노홍철</b> <small>100+</small>
+<div class="rep"><a href="https://www.newsis.com/view/NISX20270101_0003932429" target="_blank">자라 손절·강호동 매각한 가로수길…노홍철 152억 베팅, 반등 신호탄 될까</a> <small>뉴시스</small></div></li><li class="dim"><b>대학</b> <small>500+</small>
+<div class="rep"><a href="https://www.gukjenews.com/news/articleView.html?idxno=3798766" target="_blank">의정부시 청소년쉼터, 이지한 군 등, 6개 대학 합격…KAIST·고려대·연세대 포함</a> <small>국제뉴스</small></div></li><li class="pol"><b>경제</b> <small>20000+</small><span class="pill-on">정치</span>
+<div class="rep"><a href="https://www.yonhapnewstv.co.kr/news/MYH20270102211448zub" target="_blank">이란 외무 &quot;최고지도자 모즈타바 하메네이 생존&quot;</a> <small>연합뉴스TV</small></div></li><li class="dim"><b>소방본부</b> <small>100+</small>
+<div class="rep"><a href="https://www.yna.co.kr/view/AKR20261231095200055" target="_blank">소방관서 없는 농촌 창고 불…의용소방대 신속 대처로 확산 막아</a> <small>연합뉴스</small></div></li><li class="dim"><b>박해진</b> <small>200+</small>
+<div class="rep"><a href="https://programs.sbs.co.kr/drama/goodpartner2/clip/88592/OC485481855" target="_blank">“8층으로 안내해 주세요” 장나라, 박해진에게 민형사 사건 모두 전달★</a> <small>programs.sbs.co.kr</small></div></li><li class="dim"><b>허성범</b> <small>200+</small>
+<div class="rep"><a href="https://www.jemin.com/news/articleView.html?idxno=856955" target="_blank">“2분 목소리만 있으면 똑같이”…‘아는 형님’서 김영철 AI 영상에 교실 뒤집혔다</a> <small>제민일보</small></div></li><li class="dim"><b>rayo vs atlético</b> <small>500+</small>
+<div class="rep"><a href="https://www.sportsmole.co.uk/football/atletico-madrid/preview/rayo-vallecano-vs-atletico-prediction-team-news-lineups_612211.html" target="_blank">Preview: Rayo Vallecano vs Atletico Madrid - prediction, team news, lineups</a> <small>Sports Mole</small></div></li><li class="dim"><b>lotto</b> <small>100+</small>
+<div class="rep"><a href="https://biz.chosun.com/en/en-society/2027/01/02/J2LFDC3R6FFVREP6SY2QPWKGCQ/" target="_blank">10 winners each claim 3.17 billion won in Korea Lotto draw</a> <small>Chosunbiz</small></div></li></ul></section>
+<section class="card wide foot"><details><summary>순위 매기는 방법</summary>
+<p><b>큰 이슈</b>: 관련기사 수 + 최근 3시간 기사 수 + 대표 기사 댓글 수·시간당 증가, 여기에 보수 관심 분류 가중치와 '보수 매체가 진보 매체보다 많이 다루는 정도'를 곱합니다.</p>
+<p><b>급상승 키워드</b>: 최근 6시간 동안 나온 기사 수 × √(평소 대비 배수) × 분류 가중치. 보수 매체 비중은 매체별 기사량 차이를 보정해서 비교합니다.</p>
+<p><b>댓글 폭발</b>: 시간당 댓글 증가 순(처음 1시간은 기록이 없어 총 댓글 순).</p>
+<p>분류 단어·가중치는 <code>config/topics.txt</code>, 언론사 성향은 <code>config/press.txt</code>, 빼고 싶은 단어는 <code>config/stopwords.txt</code>에서 고칠 수 있습니다.</p>
+<div class="log"></div></details></section>
+</main>
+<script>
+const K='issue-radar';
+try{const s=JSON.parse(sessionStorage.getItem(K)||'{}');if(s.y)window.scrollTo(0,s.y);if(s.f)setF(s.f)}catch(e){}
+function setF(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+ document.querySelectorAll('[data-c]').forEach(el=>el.classList.toggle('hide',!!f&&!el.dataset.c.split('|').includes(f)));window._f=f}
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+function save(){try{sessionStorage.setItem(K,JSON.stringify({y:scrollY,f:window._f||''}))}catch(e){}}
+addEventListener('beforeunload',save);
+const PUB=document.body.dataset.public==='1', BUILT=new Date(document.body.dataset.built+':00+09:00'), LOADED=Date.now()/1000;
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(){const m=Math.round((Date.now()-BUILT)/60000);$('ago').textContent=` (${m<1?'방금':m+'분 전'})`;
+ const s=$('stale');if(m>45){s.textContent=PUB?`마지막 갱신이 ${m}분 전입니다. 운영자 PC가 꺼져 있어 갱신이 멈췄을 수 있습니다.`:`마지막 갱신이 ${m}분 전입니다.`;s.classList.remove('hide')}else s.classList.add('hide')}
+ago();setInterval(ago,30000);
+if(PUB){setTimeout(()=>{save();location.reload()},5*60*1000)}
+else{
+ const api=(p,b)=>fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}).then(r=>r.json());
+ function draw(s){const L=$('acctList');if(!L)return;
+  L.innerHTML=s.accounts.map(a=>{let info;if(a.err)info=`<small class="bad">${esc(a.err)}</small>`;
+   else if(a.fol!=null)info=`<small>${esc(a.name)} · 팔로워 ${a.fol.toLocaleString()}</small>`;
+   else info=`<small>${s.connected?'다음 갱신 때 확인':'인스타 연결 전'}</small>`;
+   return `<span class="a">@${esc(a.u)} ${info}<button class="x" title="빼기" data-rm="${esc(a.u)}">×</button></span>`}).join('')||'<small>아직 없음</small>';
+  L.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(confirm('@'+b.dataset.rm+' 를 목록에서 뺄까요?'))api('/api/accounts',{remove:b.dataset.rm}).then(r=>{$('acctMsg').textContent=r.msg;load()})})}
+ const load=()=>api('/api/accounts').then(draw).catch(()=>{$('acctMsg').textContent='PC 프로그램(issue_rader.bat)이 꺼져 있어 계정을 고칠 수 없습니다.'});
+ function add(){const v=$('acctIn').value.trim();if(!v)return;$('acctAdd').disabled=true;$('acctMsg').textContent='확인 중…';
+  api('/api/accounts',{add:v}).then(r=>{$('acctMsg').textContent=r.msg;if(r.ok)$('acctIn').value='';load()}).finally(()=>$('acctAdd').disabled=false)}
+ if($('acctAdd')){$('acctAdd').onclick=add;$('acctIn').onkeydown=e=>{if(e.key==='Enter')add()};load()}
+ $('refresh').onclick=()=>api('/api/refresh',{}).then(r=>{$('st').textContent=r.msg;poll()});
+ function poll(){api('/api/state').then(s=>{
+   if(s.last&&s.last>LOADED&&!s.busy){save();location.reload();return}
+   const t=x=>new Date(x*1000).toTimeString().slice(0,5);let m=s.busy?'갱신 중…':(s.next?`다음 ${t(s.next)}`:'');
+   if(s.pub)m+=s.pub.ok?(s.pub.ts?` · 공개 페이지 ${t(s.pub.ts)} 올림`:''):` · ${s.pub.msg}`;$('st').textContent=m;$('refresh').disabled=!!s.busy}).catch(()=>{$('st').textContent='PC 프로그램 꺼짐';})}
+ poll();setInterval(poll,15000);
+}
+</script></body></html>
