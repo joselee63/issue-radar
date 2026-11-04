@@ -1,0 +1,218 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보수 이슈 레이더</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#111;--sub:#6b7280;--line:#e5e7eb;--up:#E5383B;--dn:#1D63D8;--pill-on:#111;--pill-on-tx:#fff;--soft:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--sub:#9ca3af;--line:#2c2c2e;--up:#ff5a5f;--dn:#4b8dff;--pill-on:#f5f5f7;--pill-on-tx:#000;--soft:#2c2c2e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:20px;letter-spacing:-.4px}.when{color:var(--sub);font-size:12px}
+nav{display:flex;gap:6px;margin-top:8px;overflow-x:auto}nav a{padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;white-space:nowrap}
+.filters{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.f{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.f.on{background:var(--pill-on);color:var(--pill-on-tx);border-color:var(--pill-on)}.f i,.cat i{width:7px;height:7px;border-radius:50%;display:inline-block}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:14px 16px 40px;max-width:1400px;margin:0 auto}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;min-width:0}.wide{grid-column:1/-1}
+h2{margin:0 0 10px;font-size:17px;font-weight:700;letter-spacing:-.3px}h2 small{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+h3{font-size:14px;margin:14px 0 6px}
+.issue{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.issue:first-of-type{border-top:0}
+.rk{font-size:20px;font-weight:800;width:26px;text-align:center;flex:none}.body{min-width:0;flex:1}
+.ttl{font-weight:700;font-size:15px;letter-spacing:-.2px}.lede{color:var(--sub);font-size:12.5px;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:3px}
+.tag,.cat{background:var(--soft);border-radius:999px;padding:2px 8px;font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill-on{background:var(--pill-on);color:var(--pill-on-tx);border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+em{font-style:normal}.up{color:var(--up);font-weight:700}
+.lean{display:inline-flex;border-radius:999px;overflow:hidden;font-size:12px}.lean b{padding:2px 8px;font-weight:600}
+.lean .c,small.c{color:var(--up)}.lean .p,small.p{color:var(--dn)}.lean .c{background:rgba(229,56,59,.12)}.lean .p{background:rgba(29,99,216,.12)}
+ul{margin:0;padding:0;list-style:none}.cons{margin-top:6px;padding-left:10px;border-left:2px solid rgba(229,56,59,.4)}.cons li{font-size:13px;margin:2px 0}
+small{color:var(--sub);font-size:12px}.more{display:inline-block;margin-top:6px;font-size:12px;color:var(--sub)}
+.list li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}.list li>div{min-width:0;flex:1}
+.list .n,.list .t{color:var(--sub);font-variant-numeric:tabular-nums;flex:none;width:22px;font-size:12.5px;padding-top:1px}.list .t{width:40px}
+.cmt{text-align:right;flex:none!important;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.cmt em{font-size:12px}
+.flag{background:var(--pill-on);color:var(--pill-on-tx);font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px}.flag.red{background:var(--up);color:#fff}
+.feed{max-height:760px;overflow-y:auto}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--sub);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}td.n{color:var(--sub);width:24px}td.w{width:170px}td.w b{font-size:15px}td.w div{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:70px}td.sm{font-size:12.5px}
+.also{display:block}.rep{font-size:13px;margin-bottom:3px}
+.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:20px}.trends li{display:block}.trends li.dim{opacity:.55}
+.trends .pill-on{margin-left:6px}.cloud{display:flex;flex-wrap:wrap;gap:5px}
+.warn{background:rgba(217,119,6,.12);color:#b45309;border-radius:10px;padding:6px 10px;font-size:12.5px;margin-bottom:8px}
+.guide ol{padding-left:20px;margin:8px 0}.guide li{margin:4px 0}code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:12px}.sm{font-size:12px;color:var(--sub)}
+.foot p{color:var(--sub);font-size:13px}.foot summary{cursor:pointer;font-weight:600}.log{font-size:12px;color:var(--sub)}
+.hide{display:none!important}
+.btn{border:0;background:var(--pill-on);color:var(--pill-on-tx);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}.publink{text-decoration:underline}#stale{margin:8px 0 0}
+.mgr{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:12px}.addrow{display:flex;gap:6px}
+.addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit}
+#acctMsg{margin:6px 2px;min-height:1em}.acct{display:flex;flex-wrap:wrap;gap:6px}
+.acct .a{background:var(--card);border-radius:999px;padding:3px 4px 3px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.acct .a small{font-size:11.5px}.acct .a .bad{color:#b45309}.acct .x{border:0;background:var(--soft);color:var(--sub);border-radius:50%;width:20px;height:20px;cursor:pointer;line-height:1}
+.mgr p{margin:8px 2px 0}
+@media (max-width:900px){main{grid-template-columns:1fr}td.w{width:auto}th:nth-child(5),td:nth-child(5){display:none}}
+@media (max-width:560px){th:nth-child(6),td:nth-child(6){display:none}header{position:static}main{padding:12px 16px 40px}}
+</style></head><body data-built="2026-12-13T01:15" data-public="1">
+<header><div class="hd"><h1>보수 이슈 레이더</h1><span class="when">2026-12-13 01:15 갱신<span id="ago"></span> · 15분마다 · 기사 1,684건 (최근 6시간 14)</span>
+</div>
+<div id="stale" class="warn hide"></div>
+<nav><a href="#issues">큰 이슈</a><a href="#kw">급상승 키워드</a><a href="#hot">댓글 폭발</a><a href="#brk">속보·단독</a><a href="#ig">인스타</a><a href="#tr">검색 트렌드</a></nav>
+<div class="filters"><button class="f on" data-f="">전체</button><button class="f" data-f="친북·대북"><i style="background:#E5383B"></i>친북·대북</button><button class="f" data-f="반미·외교안보"><i style="background:#1D63D8"></i>반미·외교안보</button><button class="f" data-f="대통령·고위층 의혹"><i style="background:#d97706"></i>대통령·고위층 의혹</button><button class="f" data-f="입법 독주·사법"><i style="background:#7C3AED"></i>입법 독주·사법</button><button class="f" data-f="포퓰리즘·민생 정책"><i style="background:#16a34a"></i>포퓰리즘·민생 정책</button><button class="f" data-f="정부·여권 인물"><i style="background:#6b7280"></i>정부·여권 인물</button></div></header>
+<main>
+<section id="issues" class="card"><h2>지금 큰 이슈 <small>네이버 정치 헤드라인 묶음 · 보수 관심도로 다시 줄 세움</small></h2><div class="issue" data-c="입법 독주·사법|정부·여권 인물"><div class="rk">1</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/586/0000144218" target="_blank">조희대 탄핵 후폭풍…여야가 말하는 &#x27;독재&#x27;는 달랐다</a>
+<div class="lede">국민의힘 &quot;국제사회 우려에도 탄핵 강행…민주 독재의 서막&quot; 민주당 &quot;헌법이 부여한 권한…독재는 비상계엄 두고 하는 말&quot; 조희대 대법원장 탄핵소추와 관련한 여야 공방이 &#x27;독재&#x27;를 둘러싼 논쟁으로도 번졌다. 국민의힘은</div>
+<div class="meta"><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="tag">관련기사 25</span>
+<span class="tag">댓글 42</span><span class="lean"><b class="c">보수 6</b><b class="p">진보 2</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/023/0004014978" target="_blank">曺 탄핵 두고 野 “국제위상 추락” 與 “외신 여론전 부끄럽지 않나”</a> <small>조선일보</small></li><li><a href="https://n.news.naver.com/mnews/article/020/0003769287" target="_blank">국힘 “曺탄핵, 독재의 서막” vs 민주 “독재는 尹 계엄“</a> <small>동아일보</small></li><li><a href="https://n.news.naver.com/mnews/article/057/0001982350" target="_blank">&quot;민주 독재의 서막&quot; vs &quot;계엄 사과는? 안 부끄럽나&quot;…&#x27;조희대 탄핵&#x27; 공방</a> <small>MBN</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612121040_00000020/section/100?oid=586&amp;aid=0000144218" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="반미·외교안보|보수 진영 동향"><div class="rk">2</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/015/0005364981" target="_blank">한준호가 &#x27;외교 성과&#x27; 자랑한 中기업…美서 &#x27;안보 위험&#x27; 지목</a>
+<div class="lede">한준호 행정안전부 장관 후보자가 과거 자신의 외교 성과로 소개했던 한·중 문화협력 사업의 중국 측 모기업이 미국 안보 전문 싱크탱크에서 위험성을 지적받은 업체라고 이만희 국민의힘 의원이 12일 주장했다. 논란이 된</div>
+<div class="meta"><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span><span class="tag">관련기사 18</span>
+<span class="tag">3시간 내 1건</span><span class="tag">댓글 25</span><span class="lean"><b class="c">보수 6</b><b class="p">진보 0</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/015/0005364981" target="_blank">한준호가 &#x27;외교 성과&#x27; 자랑한 中기업…美서 &#x27;안보 위험&#x27; 지목</a> <small>한국경제</small></li><li><a href="https://n.news.naver.com/mnews/article/011/0004692167" target="_blank">野, 한준호가 내세운 ‘中 외교 성과’에 안보 논란 제기…韓 측 “논리적 비약”</a> <small>서울경제</small></li><li><a href="https://n.news.naver.com/mnews/article/448/0000656998" target="_blank">이만희 &quot;한준호 외교 성과로 내세운 中합작사의 모회사…미국서 보안 우려 제기&quot;</a> <small>TV조선</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612121440_00000001/section/100?oid=015&amp;aid=0005364981" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="정부·여권 인물"><div class="rk">3</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/016/0002735987" target="_blank">“형님, 한준호입니다”…청문회 뒤 동료 의원들에 ‘사과 문자’</a>
+<div class="lede">한준호 행정안전부 장관 후보자가 인사청문회를 마친 뒤에도 경력 부풀리기와 거짓말 논란이 이어지자 더불어민주당 동료 의원들에게 사과 문자를 보냈다. 11일 연합뉴스에 따르면 민주당 재선 의원인 한 후보자는 이날 일부</div>
+<div class="meta"><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="tag">관련기사 33</span>
+<span class="tag">댓글 524</span><span class="lean"><b class="c">보수 12</b><b class="p">진보 5</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/057/0001982265" target="_blank">[단독] 한준호, 민주당 의원들에게 사과 문자…&quot;잘못된 부분 바로잡고, 설명 못한 부분 책임 있게 소명&quot;</a> <small>MBN</small></li><li><a href="https://n.news.naver.com/mnews/article/119/0003165619" target="_blank">민주당 의원들에 &quot;형님, 심려 끼쳐 송구&quot; 문자 보낸 한준호…&#x27;책임있게 소명&#x27; 의지도</a> <small>데일리안</small></li><li><a href="https://n.news.naver.com/mnews/article/023/0004014845" target="_blank">한준호, 與의원들에 사과 문자... “책임있게 소명” 정면돌파 의지</a> <small>조선일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612111600_00000020/section/100?oid=016&amp;aid=0002735987" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="반미·외교안보|입법 독주·사법"><div class="rk">4</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/001/0016495459" target="_blank">법사위 범여권 의원, 내주 중국가려다 취소…曺탄핵심판 대비</a>
+<div class="lede">조희대 대법원장에 대한 헌법재판소의 탄핵 심판이 개시된 가운데 국회 측 당연직 소추위원인 서영교 국회 법제사법위원장을 비롯해 범여권 법사위원의 중국 출장이 취소됐다. 법사위 관계자는 12일 연합뉴스에 이같이 전했다.</div>
+<div class="meta"><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="tag">관련기사 12</span>
+<span class="tag">댓글 142</span><span class="lean"><b class="c">보수 2</b><b class="p">진보 2</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/015/0005364992" target="_blank">조희대 탄핵소추단장 맡을 서영교, 中출장 가려다 논란에 취소</a> <small>한국경제</small></li><li><a href="https://n.news.naver.com/mnews/article/023/0004014991" target="_blank">조희대 탄핵해 놓고 방중하려던 서영교, 논란 일자 취소</a> <small>조선일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612121410_00000030/section/100?oid=001&amp;aid=0016495459" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="정부·여권 인물|보수 진영 동향"><div class="rk">5</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/448/0000656950" target="_blank">&quot;형님, 한준호입니다&quot;…국힘 &quot;형님 문자로 자리 구걸&quot;</a>
+<div class="lede">국민의힘이 한준호 행정안전부 장관 후보자를 향해 “형님 문자로 자리를 구걸한다”고 비판했다. 한 후보자는 인사청문회 이후 더불어민주당 의원들에게 사과 메시지를 보냈다. 박성훈 국민의힘 수석 대변인은 12일 “한 후보</div>
+<div class="meta"><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span><span class="tag">관련기사 28</span>
+<span class="tag">댓글 187</span><span class="lean"><b class="c">보수 9</b><b class="p">진보 2</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/448/0000656950" target="_blank">&quot;형님, 한준호입니다&quot;…국힘 &quot;형님 문자로 자리 구걸&quot;</a> <small>TV조선</small></li><li><a href="https://n.news.naver.com/mnews/article/119/0003165682" target="_blank">국민의힘 &quot;한준호, &#x27;형님 문자&#x27;로 자리 구걸…민주당엔 인물이 그렇게 없나&quot;</a> <small>데일리안</small></li><li><a href="https://n.news.naver.com/mnews/article/011/0004692137" target="_blank">국힘 “한준호는 ‘형님 문자’로 자리 구걸…강금실은 국정원장 결격”</a> <small>서울경제</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612121020_00000001/section/100?oid=448&amp;aid=0000656950" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="친북·대북|반미·외교안보"><div class="rk">6</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/009/0005776901" target="_blank">“가상화폐 탈취·IT 위장 취업”…北 국적자 24명 美 FBI 공개수배</a>
+<div class="lede">6년간 8800만 달러 수익 북한 산하 해킹조직 연루 가상화폐 탈취 등 사이버 범죄 관련 혐의를 받는 북한 국적자 24명이 미국 연방수사국(FBI)의 공개수배 명단에 올랐다. 12일 미국의소리(VOA)에 따르면, F</div>
+<div class="meta"><span class="cat"><i style="background:#E5383B"></i>친북·대북</span><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span><span class="tag">관련기사 15</span>
+<span class="tag">3시간 내 1건</span><span class="tag">댓글 3</span><span class="lean"><b class="c">보수 5</b><b class="p">진보 1</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/009/0005776901" target="_blank">“가상화폐 탈취·IT 위장 취업”…北 국적자 24명 美 FBI 공개수배</a> <small>매일경제</small></li><li><a href="https://n.news.naver.com/mnews/article/366/0001211194" target="_blank">FBI 수배 명단에 북한인 최소 24명…위장 취업·가상자산 탈취 혐의</a> <small>조선비즈</small></li><li><a href="https://n.news.naver.com/mnews/article/021/0002839534" target="_blank">“美 FBI, 북한 국적자 24명 공개수배…IT 위장 취업·가상화폐 탈취 연루”</a> <small>문화일보</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612120910_00000023/section/100?oid=009&amp;aid=0005776901" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="대통령·고위층 의혹|입법 독주·사법"><div class="rk">7</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/052/0002445789" target="_blank">민주 &quot;국힘, 사실상 국회의장 감금...명백한 불법&quot;</a>
+<div class="lede">더불어민주당은 국회의장 본회의장 출입을 막은 국민의힘이 명백한 불법을 저지르고도 의장을 고발하겠다고 한다며, 가해자가 피해자 행세를 하니 기가 막힐 노릇이라고 강조했습니다. 이주희 원내대변인은 오늘(12일) 서면 논</div>
+<div class="meta"><span class="cat"><i style="background:#d97706"></i>대통령·고위층 의혹</span><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="tag">관련기사 32</span>
+<span class="tag">댓글 0</span><span class="lean"><b class="c">보수 7</b><b class="p">진보 4</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/025/0003571943" target="_blank">“적반하장도 유분수”…한병도, ‘의장실 농성’ 국힘 고발 검토</a> <small>중앙일보</small></li><li><a href="https://n.news.naver.com/mnews/article/020/0003769153" target="_blank">與 “의장 감금한 국힘 고발”…국힘 “의원 밟은 趙의장 고발”</a> <small>동아일보</small></li><li><a href="https://n.news.naver.com/mnews/article/119/0003165564" target="_blank">한병도, &#x27;의장실 농성&#x27; 국민의힘 향해 &quot;고발 검토&quot;…법적 다툼 비화하나</a> <small>데일리안</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612111620_00000002/section/100?oid=052&amp;aid=0002445789" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="정부·여권 인물"><div class="rk">8</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/003/0014379649" target="_blank">李대통령 &quot;다른 나라에 의존 않는 &#x27;모두의 AI&#x27;, 함께 잘 키워가자&quot;</a>
+<div class="lede">이재명 대통령은 오는 15일 정식 출시되는 전 국민 대상 인공지능(AI) 서비스 &#x27;모두의 AI&#x27;에 대해 &quot;다른 나라에 의존하지 않는 우리 모두의 아이를 함께 잘 키워가자&quot;고 했다. 이 대통령은 12일 오후 엑스(X·</div>
+<div class="meta"><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="tag">관련기사 14</span>
+<span class="tag">3시간 내 1건</span><span class="tag">댓글 36</span><span class="lean"><b class="c">보수 4</b><b class="p">진보 1</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/025/0003572038" target="_blank">李대통령 “AI, 많이 사용할수록 똑똑해져…모두의 아이 함께 잘 키워가자”</a> <small>중앙일보</small></li><li><a href="https://n.news.naver.com/mnews/article/020/0003769304" target="_blank">李 “AI, 많이 사용할수록 똑똑해져…모두의 아이 함께 잘 키우자”</a> <small>동아일보</small></li><li><a href="https://n.news.naver.com/mnews/article/009/0005776970" target="_blank">“많이 사용할수록 똑똑해져”…李대통령, 15일 ‘모두의 AI’ 출시 앞두고 이용 독려</a> <small>매일경제</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612121930_00000006/section/100?oid=003&amp;aid=0014379649" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="정부·여권 인물"><div class="rk">9</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/055/0001409858" target="_blank">한준호 장관직 &#x27;적합&#x27; 17%로 &#x27;부적합&#x27; 1/3 수준…낙마한 이혜훈 16%와 비슷[자막뉴스]</a>
+<div class="lede">한준호 행정안전부 장관 후보자가 장관직에 부적합하다는 응답이 적합하다는 응답의 세 배를 넘는다는 여론조사 결과가 나왔습니다. 한국갤럽이 지난 8일부터 사흘간 전국 만 18세 이상 1천3명에게 물은 결과, 한 후보자가</div>
+<div class="meta"><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="tag">관련기사 14</span>
+<span class="tag">3시간 내 1건</span><span class="tag">댓글 8</span><span class="lean"><b class="c">보수 3</b><b class="p">진보 2</b></span></div>
+<ul class="cons"><li><a href="https://n.news.naver.com/mnews/article/021/0002839494" target="_blank">“강금실, 국정원장 적합 25%·부적합 40%”…“한준호, 민주 지지층서도 의견 분분” [갤럽]</a> <small>문화일보</small></li><li><a href="https://n.news.naver.com/mnews/article/448/0000656898" target="_blank">한준호 &#x27;장관 부적합&#x27; 54%, 적합 17%…與 지지층서도 찬반 &#x27;팽팽&#x27;</a> <small>TV조선</small></li><li><a href="https://n.news.naver.com/mnews/article/449/0000370465" target="_blank">한준호 장관 적합 의견 17%</a> <small>채널A</small></li></ul>
+<a class="more" href="https://news.naver.com/cluster/c_202612111030_00000003/section/100?oid=055&amp;aid=0001409858" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div><div class="issue" data-c="대통령·고위층 의혹|입법 독주·사법"><div class="rk">10</div><div class="body">
+<a class="ttl" href="https://n.news.naver.com/mnews/article/056/0012311945" target="_blank">국민의힘, 울산서 ‘대통령 재판 취소 규탄 집회’ 개최</a>
+<div class="lede">국민의힘이 정부·여당이 이재명 대통령 재판 취소를 시도하고 있다며 장외 여론전을 이어갑니다. 국민의힘은 오늘(12일) 울산광역시에서 &#x27;이재명 대통령 재판 취소 규탄 대회&#x27;를 개최합니다. 국민의힘은 범여권의 조희대 대</div>
+<div class="meta"><span class="cat"><i style="background:#d97706"></i>대통령·고위층 의혹</span><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="tag">관련기사 10</span>
+<span class="tag">댓글 0</span><span class="lean"><b class="c">보수 0</b><b class="p">진보 1</b></span></div>
+
+<a class="more" href="https://news.naver.com/cluster/c_202612120110_00000018/section/100?oid=056&amp;aid=0012311945" target="_blank">네이버에서 관련기사 전체 보기 ›</a>
+</div></div></section>
+<section id="brk" class="card"><h2>속보·단독 <small>최근 3시간 · 관심 분류만</small></h2><ul class="list feed"><li data-c="입법 독주·사법|정부·여권 인물"><span class="t">23:30</span><div><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9Db3JZY3g5Ti0xd1VveW1aYTJFekRKT3QzNXRpR0JPZWxEanRHclJpQlZEVHQ0RE5fYjMtUVA2R0g1ZXRLTzREcndQdTU5TVBMcy1mdzl4WkJKZmQwLVd5RXIxV2RoTEpZMWxWaFNkQU5fTy05TDd4SEFWa9IBgAFBVV95cUxNeWo3cjdudF9VLWJmUWo1QTJEaUR3cGplX3pzNGt0Y1I2RGJfMk9HMmhUMFVqUEF5aU05UVRxeWM2WHNzcG9YT0FrOVhQejh3NGtCd1NrSldfVGM0bC02UExnQXFXbkhPd1hqdFA4SExXX1Q5Zzl2QllZMDZDZzVEaA?oc=5" target="_blank">이재명의 스승은 베네수엘라 차베스! … 대법관 증원도, 3사 폐교도 베껴왔다 …《정권 사병화》우려 !</a>
+<div class="meta"><small class="c">뉴데일리</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div></li><li data-c="입법 독주·사법"><span class="t">22:53</span><div><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5RR0c2ZmFlMUxGQWpGYXRWZkhKaXZ3YVJsNVhJNnd4ZlY3dXU2c3dBQ1RUWUlDVTFlN0Ytal9CcURhZkdPb2w0Q09PZDhMUWNWVGFzQ0RxX1B3dVhnbkZadFdlOURjYmNHUGI3alFGOWRHWEpHdmlQcWNDWdIBgAFBVV95cUxNWlBmRmMyTUtKNXJTdDV5cVo5YnVyMGZCZFRTdUY1UnJFQnd1ekxua0p6dnI2RU5FYmlmV0tpdTV3SzIyRlZpMXhKRXFaODE0YmpxWmR1ODB0UGhnOGppOEd2NUp1cldYeUhwV2tnMGd3aGRJQ0lEVlFWcFNOXy1HWQ?oc=5" target="_blank">형은 曺 탄핵 &#x27;발의&#x27;, 동생은 탄핵 &#x27;심판 수장&#x27; … 차진아 &quot;김상환 소장, 회피·기피돼야&quot;</a>
+<div class="meta"><small class="c">뉴데일리</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div></li><li data-c="친북·대북|반미·외교안보"><span class="t">22:22</span><div><a href="https://www.yna.co.kr/view/AKR20261212047900504" target="_blank">北, 日 홋카이도 장사정미사일 배치에 &quot;무력 목표 추가&quot; 위협</a>
+<div class="meta"><small class="">연합뉴스</small><span class="cat"><i style="background:#E5383B"></i>친북·대북</span><span class="cat"><i style="background:#1D63D8"></i>반미·외교안보</span></div></div></li></ul></section>
+<section id="kw" class="card wide"><h2>급상승 키워드 <small>최근 6시간 기사 수 · 평소(그 전 48시간) 대비 배수</small></h2>
+<table><thead><tr><th></th><th>키워드</th><th>6시간</th><th>평소 대비</th><th>보수/진보 매체</th><th>대표 기사</th></tr></thead><tbody><tr data-c="정부·여권 인물"><td class="n">1</td>
+<td class="w"><b>AI</b><div><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="pill-on">보수 매체 집중</span></div></td>
+<td class="num">3</td><td class="num"><em class="up">×6.0</em></td><td class="num sm">3 / 0</td><td><div class="rep"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE16MVM3S1QxWEVfNnMzZnFKVTcxLXl4NXhFVEZjWFhtbUhxb3NmRFpCV1BxVkVtbWNUdFVPMjRXVWxGNnVxbHVrZEFYUEtJWlVlTDZrdERB?oc=5" target="_blank">李대통령 “AI, 많이 사용할수록 똑똑해져…모두의 아이 함께 잘 키워가자”</a> <small>중앙일보 20:17</small></div><div class="rep"><a href="https://www.donga.com/news/Politics/article/all/20261212/135188483/1" target="_blank">李 “AI, 많이 사용할수록 똑똑해져…모두의 아이 함께 잘 키우자”</a> <small>동아일보 19:28</small></div></td></tr><tr data-c="입법 독주·사법"><td class="n">2</td>
+<td class="w"><b>시국선언</b><small class="also">조희대</small><div><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></td>
+<td class="num">4</td><td class="num"><em class="">×1.4</em></td><td class="num sm">9 / 1</td><td><div class="rep"><a href="https://www.pennmike.com/news/articleView.html?idxno=134214" target="_blank">명지대도 &#x27;조희대 탄핵 반대&#x27; 시국선언…“민주주의의 기초는 어디로 갔는가?”</a> <small>펜앤드마이크 20:57</small></div><div class="rep"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hS3pKQndwN3kzMmJRYng5bXczWmNXQ1F6Z0pvZUNJbk5PNWdzcF9YNWYzcXA1TDExdlpucVVtV3J4UmxORE1icTdfcHRlSkwwT1VOVkNn?oc=5" target="_blank">대학가 시국선언에…與 “조희대 탄핵, 삼권분립 실현 위한 견제”</a> <small>중앙일보 19:54</small></div></td></tr><tr data-c="입법 독주·사법"><td class="n">3</td>
+<td class="w"><b>탄핵</b><div><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></td>
+<td class="num">6</td><td class="num"><em class="">×0.3</em></td><td class="num sm">20 / 3</td><td><div class="rep"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5RR0c2ZmFlMUxGQWpGYXRWZkhKaXZ3YVJsNVhJNnd4ZlY3dXU2c3dBQ1RUWUlDVTFlN0Ytal9CcURhZkdPb2w0Q09PZDhMUWNWVGFzQ0RxX1B3dVhnbkZadFdlOURjYmNHUGI3alFGOWRHWEpHdmlQcWNDWdIBgAFBVV95cUxNWlBmRmMyTUtKNXJTdDV5cVo5YnVyMGZCZFRTdUY1UnJFQnd1ekxua0p6dnI2RU5FYmlmV0tpdTV3SzIyRlZpMXhKRXFaODE0YmpxWmR1ODB0UGhnOGppOEd2NUp1cldYeUhwV2tnMGd3aGRJQ0lEVlFWcFNOXy1HWQ?oc=5" target="_blank">형은 曺 탄핵 &#x27;발의&#x27;, 동생은 탄핵 &#x27;심판 수장&#x27; … 차진아 &quot;김상환 소장, 회피·기피돼야&quot;</a> <small>뉴데일리 22:53</small></div><div class="rep"><a href="https://www.pennmike.com/news/articleView.html?idxno=134214" target="_blank">명지대도 &#x27;조희대 탄핵 반대&#x27; 시국선언…“민주주의의 기초는 어디로 갔는가?”</a> <small>펜앤드마이크 20:57</small></div></td></tr></tbody></table></section>
+<section id="hot" class="card"><h2>댓글 폭발 정치 기사 <small>네이버 언론사별 댓글 많은 뉴스 중 정치 기사</small></h2><ul class="list"><li data-c="입법 독주·사법"><span class="n">1</span><div><a href="https://n.news.naver.com/article/023/0004014991?ntype=RANKING" target="_blank">조희대 탄핵해 놓고 방중하려던 서영교, 논란 일자 취소</a>
+<div class="meta"><small>조선일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>2,233</b><em class="up">+78/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">2</span><div><a href="https://n.news.naver.com/article/021/0002839555?ntype=RANKING" target="_blank">[속보] 민주당 14일 ‘한준호 장관’ 강행하나…해외순방 떠난 대통령에게 ‘폭탄’ 안길수도</a>
+<div class="meta"><small>문화일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>855</b><em class="up">+49/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">3</span><div><a href="https://n.news.naver.com/article/079/0004219575?ntype=RANKING" target="_blank">민주당, 14일 한준호 청문보고서 채택 추진</a>
+<div class="meta"><small>노컷뉴스</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>238</b><em class="up">+23/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">4</span><div><a href="https://n.news.naver.com/article/082/0001411493?ntype=RANKING" target="_blank">2년 전 계엄 반대했던 청년층, 이번엔 조희대 탄핵 규탄</a>
+<div class="meta"><small>부산일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>453</b><em class="up">+20/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">5</span><div><a href="https://n.news.naver.com/article/661/0000087941?ntype=RANKING" target="_blank">대학가 넘어 고교까지 ‘조희대 탄핵 반대’… 민주당 “국회의 정당한 견제”</a>
+<div class="meta"><small>JIBS</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>128</b><em class="up">+17/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">6</span><div><a href="https://n.news.naver.com/article/047/0002539281?ntype=RANKING" target="_blank">조희대 탄핵에 전국 대학가 비판 성명 잇따라… &quot;삼권분립 훼손 규탄&quot;</a>
+<div class="meta"><small>오마이뉴스</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>232</b><em class="up">+16/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">7</span><div><a href="https://n.news.naver.com/article/055/0001410042?ntype=RANKING" target="_blank">대구과학고 총학생회, 고교단위 첫 대법원장 탄핵 관련 시국선언</a>
+<div class="meta"><small>SBS</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>1,053</b><em class="up">+14/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">8</span><div><a href="https://n.news.naver.com/article/029/0003064092?ntype=RANKING" target="_blank">‘조희대 탄핵’ 들불로…대학 넘어 고교에서도 시국선언</a>
+<div class="meta"><small>디지털타임스</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>608</b><em class="up">+14/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">9</span><div><a href="https://n.news.naver.com/article/448/0000656962?ntype=RANKING" target="_blank">[속보] 대구과학고 학생들 &quot;조희대 탄핵 반대&quot; 고교 첫 시국선언</a>
+<div class="meta"><small>TV조선</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>1,027</b><em class="up">+13/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">10</span><div><a href="https://n.news.naver.com/article/002/0002470192?ntype=RANKING" target="_blank">[속보] 조희대 탄핵에 고등학교서도 시국선언…대학가서도 목소리 잇따라</a>
+<div class="meta"><small>프레시안</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>718</b><em class="up">+13/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">11</span><div><a href="https://n.news.naver.com/article/119/0003165697?ntype=RANKING" target="_blank">한동훈 &quot;대법원장 탄핵심판 주심이 민주당 추천?…서영교가 주심이라도 기각해야&quot;</a>
+<div class="meta"><small>데일리안</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>800</b><em class="up">+12/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">12</span><div><a href="https://n.news.naver.com/article/032/0003488566?ntype=RANKING" target="_blank">2년 전 계엄 규탄했던 대학생들도 “대법원장 탄핵 반대”···대학가 전국 차원 공동행동 추진</a>
+<div class="meta"><small>경향신문</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>1,153</b><em class="up">+9/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">13</span><div><a href="https://n.news.naver.com/article/088/0001045437?ntype=RANKING" target="_blank">조국 &quot;제2, 제3의 조희대 등장할 수 있다&quot;…민주당에 법원행정처 폐지 촉구</a>
+<div class="meta"><small>매일신문</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>1,034</b><em class="up">+9/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">14</span><div><a href="https://n.news.naver.com/article/087/0001237287?ntype=RANKING" target="_blank">조국 “조희대 탄핵이 끝 아니다…법원행정처 폐지 못하면 실패”</a>
+<div class="meta"><small>강원일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>668</b><em class="up">+7/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">15</span><div><a href="https://n.news.naver.com/article/001/0016495239?ntype=RANKING" target="_blank">2년전 계엄 규탄 앞장선 대학생들…이번엔 대법원장 탄핵 반대</a>
+<div class="meta"><small>연합뉴스</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>3,538</b><em class="up">+5/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">16</span><div><a href="https://n.news.naver.com/article/005/0001890798?ntype=RANKING" target="_blank">대구과학고 학생회 계정에 올라온 ‘탄핵 시국선언’…“논의·게시한 적 없다”</a>
+<div class="meta"><small>국민일보</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>1,133</b><em class="up">+5/시간</em></div></li><li data-c="입법 독주·사법|정부·여권 인물"><span class="n">17</span><div><a href="https://n.news.naver.com/article/016/0002736033?ntype=RANKING" target="_blank">지지율 ‘폭락’에 복잡해진 與 속내…한준호 청문보고서 채택 강행 고심 [이런 정치]</a>
+<div class="meta"><small>헤럴드경제</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>245</b><em class="up">+5/시간</em></div></li><li data-c="정부·여권 인물|보수 진영 동향"><span class="n">18</span><div><a href="https://n.news.naver.com/article/006/0000139246?ntype=RANKING" target="_blank">대학가 시국선언, 민주당 &quot;무겁게 새기겠다&quot; 장동혁 &quot;학생 이긴 정권 없다&quot;</a>
+<div class="meta"><small>미디어오늘</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span><span class="cat"><i style="background:#9ca3af"></i>보수 진영 동향</span></div></div><div class="cmt"><b>180</b><em class="up">+5/시간</em></div></li><li data-c="입법 독주·사법"><span class="n">19</span><div><a href="https://n.news.naver.com/article/437/0000525263?ntype=RANKING" target="_blank">고등학생들도 나섰다…대구과학고, 대법원장 탄핵 관련 고교 첫 시국선언인 듯</a>
+<div class="meta"><small>JTBC</small><span class="cat"><i style="background:#7C3AED"></i>입법 독주·사법</span></div></div><div class="cmt"><b>878</b><em class="up">+4/시간</em></div></li><li data-c="정부·여권 인물"><span class="n">20</span><div><a href="https://n.news.naver.com/article/666/0000136288?ntype=RANKING" target="_blank">조국 “제2, 제3의 조희대 등장할 수 있어”…법원행정처까지 폐지 촉구</a>
+<div class="meta"><small>경기일보</small><span class="cat"><i style="background:#6b7280"></i>정부·여권 인물</span></div></div><div class="cmt"><b>833</b><em class="up">+4/시간</em></div></li></ul></section>
+<section id="ig" class="card"><h2>인스타 참고 계정</h2><p class="sm">인스타 참고 계정 연결을 준비하고 있습니다.</p></section>
+<section id="tr" class="card wide"><h2>구글 검색 급상승 <small>한국 · 정치 관련만 진하게</small></h2><ul class="list trends"><li class="dim"><b>ลิเวอร์พูล พบ ลีดส์</b> <small>100+</small>
+<div class="rep"><a href="https://www.siamsport.co.th/football-international/premierleague/113198/" target="_blank">ลิเวอร์พูล พบ ลีดส์ : โกเมซ หรือ ฟริมปง, อิซัค คืนทัพตัวจริง! คาดไลน์อัพหงส์ดวลยูงทอง</a> <small>Siamsport</small></div></li><li class="dim"><b>찰턴 대 스완지 시티</b> <small>200+</small>
+<div class="rep"><a href="https://www.bbc.com/sport/football/live/cmlydx40g0krt" target="_blank">Charlton Athletic v Swansea City: Championship stats &amp; head-to-head</a> <small>BBC</small></div></li><li class="dim"><b>윤후</b> <small>200+</small>
+<div class="rep"><a href="https://www.chosun.com/entertainments/broadcast/2026/12/13/HEYDOYTFGUZDEM3DGQ3TSMDFGI/" target="_blank">‘윤민수子’ 윤후, 입대 앞두고 美서 귀국 “엄마, 아빠 집 오가며 생활”</a> <small>조선일보</small></div></li><li class="dim"><b>딘딘</b> <small>200+</small>
+<div class="rep"><a href="https://www.edaily.co.kr/News/Read?newsId=01997526645677864&amp;mediaCodeNo=257" target="_blank">&#x27;1박 2일&#x27; 딘딘, 의예과 수재들과 한 팀…&quot;우리 다 상위 1%&quot;</a> <small>이데일리</small></div></li><li class="dim"><b>마커스 래시퍼드</b> <small>200+</small>
+<div class="rep"><a href="https://roundtable.io/sports/soccer/premier-league/manchester-united/news/psg-make-marcus-rashford-january-transfer-decision-ahead-of-return" target="_blank">PSG Make Marcus Rashford January Transfer Decision Ahead Of Return</a> <small>roundtable.io</small></div></li><li class="dim"><b>liverpool vs leeds</b> <small>500+</small>
+<div class="rep"><a href="https://www.theguardian.com/football/live/2026/dec/12/liverpool-v-leeds-ipswich-newcastle-fulham-brentford-football-clockwatch-live-scores-updates" target="_blank">Liverpool v Leeds, Ipswich v Newcastle, Fulham v Brentford, and more: football – live</a> <small>The Guardian</small></div></li><li class="dim"><b>seoul airport</b> <small>100+</small>
+<div class="rep"><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008888514" target="_blank">Incheon Airport&#x27;s International Passenger Traffic Set to Hit Record High, Forecasted to Rank 2nd Globally This Year</a> <small>news.sbs.co.kr</small></div></li><li class="dim"><b>입스위치 대 뉴캐슬</b> <small>2000+</small>
+<div class="rep"><a href="https://www.vietnam.vn/ko/nhan-dinh-tran-dau-ipswich-town-vs-newcastle-22h00-ngay-12-12-thay-doi-hoac-chim-nghim" target="_blank">경기 프리뷰: 입스위치 타운 vs 뉴캐슬, 12월 12일 22:00: 변화인가, 아니면 몰락인가?</a> <small>Vietnam.vn</small></div></li><li class="dim"><b>윤문식</b> <small>1000+</small>
+<div class="rep"><a href="https://www.mt.co.kr/entertainment/2026/12/10/2026121020130161662" target="_blank">배우 윤문식 집만 18채 &#x27;어마어마&#x27;...&quot;재혼 전 아들·딸에 6채씩 증여&quot;</a> <small>머니투데이</small></div></li><li class="dim"><b>리버풀 대 리즈 유나이티드</b> <small>5000+</small>
+<div class="rep"><a href="https://blog.naver.com/sports_complex/224513084860" target="_blank">[오피셜 유력] 경악! 리버풀 완전 망했다! &#x27;월드클래스 센턱백&#x27; 반 다이크, EPL 결장 가능성 높다! 바르콜라, 맥알리스터는 징계로 출전 불가</a> <small>Naver Blog</small></div></li></ul></section>
+<section class="card wide foot"><details><summary>순위 매기는 방법</summary>
+<p><b>큰 이슈</b>: 관련기사 수 + 최근 3시간 기사 수 + 대표 기사 댓글 수·시간당 증가, 여기에 보수 관심 분류 가중치와 '보수 매체가 진보 매체보다 많이 다루는 정도'를 곱합니다.</p>
+<p><b>급상승 키워드</b>: 최근 6시간 동안 나온 기사 수 × √(평소 대비 배수) × 분류 가중치. 보수 매체 비중은 매체별 기사량 차이를 보정해서 비교합니다.</p>
+<p><b>댓글 폭발</b>: 시간당 댓글 증가 순(처음 1시간은 기록이 없어 총 댓글 순).</p>
+<p>분류 단어·가중치는 <code>config/topics.txt</code>, 언론사 성향은 <code>config/press.txt</code>, 빼고 싶은 단어는 <code>config/stopwords.txt</code>에서 고칠 수 있습니다.</p>
+<div class="log"></div></details></section>
+</main>
+<script>
+const K='issue-radar';
+try{const s=JSON.parse(sessionStorage.getItem(K)||'{}');if(s.y)window.scrollTo(0,s.y);if(s.f)setF(s.f)}catch(e){}
+function setF(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+ document.querySelectorAll('[data-c]').forEach(el=>el.classList.toggle('hide',!!f&&!el.dataset.c.split('|').includes(f)));window._f=f}
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+function save(){try{sessionStorage.setItem(K,JSON.stringify({y:scrollY,f:window._f||''}))}catch(e){}}
+addEventListener('beforeunload',save);
+const PUB=document.body.dataset.public==='1', BUILT=new Date(document.body.dataset.built+':00+09:00'), LOADED=Date.now()/1000;
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(){const m=Math.round((Date.now()-BUILT)/60000);$('ago').textContent=` (${m<1?'방금':m+'분 전'})`;
+ const s=$('stale');if(m>45){s.textContent=PUB?`마지막 갱신이 ${m}분 전입니다. 운영자 PC가 꺼져 있어 갱신이 멈췄을 수 있습니다.`:`마지막 갱신이 ${m}분 전입니다.`;s.classList.remove('hide')}else s.classList.add('hide')}
+ago();setInterval(ago,30000);
+if(PUB){setTimeout(()=>{save();location.reload()},5*60*1000)}
+else{
+ const api=(p,b)=>fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}).then(r=>r.json());
+ function draw(s){const L=$('acctList');if(!L)return;
+  L.innerHTML=s.accounts.map(a=>{let info;if(a.err)info=`<small class="bad">${esc(a.err)}</small>`;
+   else if(a.fol!=null)info=`<small>${esc(a.name)} · 팔로워 ${a.fol.toLocaleString()}</small>`;
+   else info=`<small>${s.connected?'다음 갱신 때 확인':'인스타 연결 전'}</small>`;
+   return `<span class="a">@${esc(a.u)} ${info}<button class="x" title="빼기" data-rm="${esc(a.u)}">×</button></span>`}).join('')||'<small>아직 없음</small>';
+  L.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(confirm('@'+b.dataset.rm+' 를 목록에서 뺄까요?'))api('/api/accounts',{remove:b.dataset.rm}).then(r=>{$('acctMsg').textContent=r.msg;load()})})}
+ const load=()=>api('/api/accounts').then(draw).catch(()=>{$('acctMsg').textContent='PC 프로그램(issue_rader.bat)이 꺼져 있어 계정을 고칠 수 없습니다.'});
+ function add(){const v=$('acctIn').value.trim();if(!v)return;$('acctAdd').disabled=true;$('acctMsg').textContent='확인 중…';
+  api('/api/accounts',{add:v}).then(r=>{$('acctMsg').textContent=r.msg;if(r.ok)$('acctIn').value='';load()}).finally(()=>$('acctAdd').disabled=false)}
+ if($('acctAdd')){$('acctAdd').onclick=add;$('acctIn').onkeydown=e=>{if(e.key==='Enter')add()};load()}
+ $('refresh').onclick=()=>api('/api/refresh',{}).then(r=>{$('st').textContent=r.msg;poll()});
+ function poll(){api('/api/state').then(s=>{
+   if(s.last&&s.last>LOADED&&!s.busy){save();location.reload();return}
+   const t=x=>new Date(x*1000).toTimeString().slice(0,5);let m=s.busy?'갱신 중…':(s.next?`다음 ${t(s.next)}`:'');
+   if(s.pub)m+=s.pub.ok?(s.pub.ts?` · 공개 페이지 ${t(s.pub.ts)} 올림`:''):` · ${s.pub.msg}`;$('st').textContent=m;$('refresh').disabled=!!s.busy}).catch(()=>{$('st').textContent='PC 프로그램 꺼짐';})}
+ poll();setInterval(poll,15000);
+}
+</script></body></html>
